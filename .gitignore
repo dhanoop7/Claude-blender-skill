@@ -7,3 +7,4 @@ videos/*/logs/
 videos/*/silent.mp4
 videos/*/audio/*.wav
 videos/**/video*.mp4
+videos/*/check.png
