@@ -202,10 +202,10 @@ def s25():
 @shot('s26', 53.15, 55.2)
 def s26():
     space_set(0.45, seed=6, tint=(0.75, 0.86, 1.0)); p = crew(1); H = Vector((0, 0.45, 0.10)); area((-0.6, -0.4, 0.5), H, 9, 0.4, (1, 0.86, 0.74)); area((0.7, 0.9, 0.5), H, 24, 0.3, (0.15, 0.5, 1)); area((-0.7, 0.9, 0.0), H, 16, 0.3, (1.0, 0.25, 0.5))
-    g = gloss('fuel', (1.0, 0.36, 0.03), 0.04, coat=1); NODES[('fuel', 'bsdf')].inputs['Emission Color'].default_value = (1.0, 0.26, 0.02, 1); NODES[('fuel', 'bsdf')].inputs['Emission Strength'].default_value = 0.25; d = sphere('drop', 0.0055, (0, 0, 0), g, 4); c = camera(62, 4)
+    g = gloss('fuel', (1.0, 0.36, 0.03), 0.04, coat=1); NODES[('fuel', 'bsdf')].inputs['Emission Color'].default_value = (1.0, 0.26, 0.02, 1); NODES[('fuel', 'bsdf')].inputs['Emission Strength'].default_value = 0.25; d = sphere('drop', 0.0055, (0, 0, 0), g, 4); c = camera(50, 4)
     def upd(t):
-        s = smooth((t - 0.35) / 0.5); float_pose(p, H + Vector((0, 0.05, -0.32)), 0.0, t, head=(0.02, 0.10 + 0.05 * math.sin(t))); expr(p, slit=0.55 * s, angry=0.45 * s, blink=max(blinks(t, 2.3), 0), press=0.2 * s); h = PP.head_pt(p); d.location = h + Vector((0.050 + 0.004 * math.sin(t * 1.5), -0.215, -0.064)); wob(d, t, 0.03); eyes(p, -10, 9)
-        k = smooth(t / 2.05); pos = h + Vector((lerp(0.20, 0.02, k), lerp(-0.62, -0.50, k), lerp(0.05, 0.0, k))); place(c, pos + shake(t, 0.25), h + Vector((0.004, 0, -0.012)), roll=math.radians(lerp(5, -4, k)), focus=lerp((pos - d.location).length, (pos - h).length - 0.09, smooth((t - 0.35) / 0.6)))
+        s = smooth((t - 0.35) / 0.5); float_pose(p, H + Vector((0, 0.05, -0.32)), 0.0, t, head=(0.02, 0.10 + 0.05 * math.sin(t))); expr(p, slit=0.55 * s, angry=0.45 * s, blink=max(blinks(t, 2.3), 0), press=0.2 * s); h = PP.head_pt(p); d.location = h + Vector((lerp(0.142, 0.072, smooth(t / 2.05)), -0.215, -0.030 + 0.003 * math.sin(t * 1.5))); wob(d, t, 0.03); eyes(p, -4, lerp(26, 20, smooth(t / 2.05)))
+        k = smooth(t / 2.05); pos = h + Vector((lerp(0.20, 0.02, k), lerp(-0.62, -0.50, k), lerp(0.05, 0.0, k))); place(c, pos + shake(t, 0.25), h + Vector((0.036, 0, -0.022)), roll=math.radians(lerp(5, -4, k)), focus=lerp((pos - d.location).length, (pos - h).length - 0.09, smooth((t - 0.35) / 0.6)))
     return upd
 
 
